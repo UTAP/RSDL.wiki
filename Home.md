@@ -1,0 +1,1 @@
+A wrapper for SDL2 library.
