@@ -30,3 +30,11 @@ In order to use RSDL you have to install SDL2 library on your system.
 2. Run command below to install SDL2, SDL2_image and SDL2_ttf packages  
 
        sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev 
+
+## Test Installation
+To test your installation download or clone the repository and go into the downloaded directory, then run the make command to build the test file.
+finally running `./test` should come up with a window with UT background.
+
+      cd RSDL   
+      make    
+      ./test
