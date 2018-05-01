@@ -17,11 +17,10 @@ In order to use RSDL you have to install SDL2 library on your system.
     `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
  
 2. Install SDL with brew:    
-   ``` 
-        brew install sdl2
-        brew install sdl2_image
-        brew install sdl2_ttf
-```
+   `brew install sdl2`   
+   `brew install sdl2_image`   
+   `brew install sdl2_ttf `    
+
 
 
 ## Linux users:
