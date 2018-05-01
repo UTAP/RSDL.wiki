@@ -11,6 +11,19 @@ In order to use RSDL you have to install SDL2 library on your system.
 
 4. Now open these dmg files and copy **_SDL2.framework_**,**_SDL2_ttf.framework_** and **_SDL2_image.framework_** files to _/Library/Frameworks_
 
+### Mac OS (Install with brew)
+
+1. Install the brew:   
+    `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+ 
+2. Install SDL with brew:    
+   ``` 
+        brew install sdl2
+        brew install sdl2_image
+        brew install sdl2_ttf
+```
+
+
 ## Linux users:
 
 1. Make sure you have the following _apt-get_ repo:‍ `http://us.archive.ubuntu.com/ubuntu` and your _apt-get_ packages list is up to date.
