@@ -1,5 +1,29 @@
-[TOC]
+<details>
+<summary>Table of Contents</summary>
 
+* [`Window`](#window)
+    * [`draw_bmp`](#draw_bmp)
+    * [`draw_png`](#draw_png)
+    * [`draw_png`](#draw_png)
+    * [`show_text`](#show_text)
+    * [`draw_bg`](#draw_bg)
+    * [`draw_point`](#draw_point)
+    * [`draw_line`](#draw_line)
+    * [`draw_rect`](#draw_rect)
+    * [`fill_rect`](#fill_rect)
+    * [`update_screen`](#update_screen)
+    * [`clear`](#clear)
+    * [`pollForEvent`](#pollforevent)
+* [`RGB`](#rgb)
+    * [`RGB`](#rgb)
+* [`Event`](#event)
+    * [`type`](#type)
+    * [`mouseX`](#mousex)
+    * [`mouseY`](#mousey)
+    * [`pressedKey`](#pressedkey)
+</details>
+
+---
 
 ## `Window`
 
