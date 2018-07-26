@@ -44,7 +44,7 @@ In order to use RSDL you have to install SDL2 library on your system.
        sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev 
 
 ## Test Installation
-To test your installation download or clone the repository (from this [link](https://github.com/UTAP/RSDL)) and go into the downloaded directory, then run the make command to build the test file.
+To test your installation download or clone the repository (from this [link](../)) and go into the downloaded directory, then run the make command to build the test file.
 finally running `./test` should come up with a window with UT background.
 
       cd RSDL   
