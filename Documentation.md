@@ -1,102 +1,162 @@
-# `Window`
+[TOC]
 
-### `draw_bmp(string filename, int x, int y, int width, int height)`  
+
+## `Window`
+
+#### `draw_bmp`  
+```cpp
+draw_bmp(string filename, int x, int y, int width, int height);
+```
+draw_bmp(string filename, int x, int y, int width, int height)
 Draws a bmp file with the specified width and height. Top left point of image will be at (x,y).  
+
 Example:
 ```cpp
 win.draw_bmp("myimage.bmp", 100, 100, 150, 150);
 ```
 
-### `draw_png(string filename, int x, int y, int width, int height)`  
+#### `draw_png`  
+```cpp
+draw_png(string filename, int x, int y, int width, int height);
+```
 Draws a png file like `draw_bmp` method.  
+
 Example:
 ```cpp
 win.draw_png("myimage.bmp", 100, 100, 150, 150);
 ```
 
-### `draw_png(string filename, int x, int y, int width, int height, int angle)`  
+#### `draw_png`  
+```cpp
+draw_png(string filename, int x, int y, int width, int height, int angle);
+```
 Draws a png file like `draw_png` method with specified angle.  
+
 Example:
 ```cpp
 win.draw_png("myimage.bmp", 100, 100, 150, 150, 45);
 ```
 
-### `show_text(string input, int x, int y, RGB color, string fontAddress, int size)`  
+#### `show_text`  
+```cpp
+show_text(string input, int x, int y, RGB color, string fontAddress, int size);
+```
 Shows the _input_ string at (x,y) with specified color, font and size.  
+
 Example:
 ```cpp
 win.show_text("Hello", 100, 100, RED, "FreeSans.ttf", 14);
 ```
 
-### `draw_bg(string input, int x, int y)`  
+#### `draw_bg`  
+```cpp
+draw_bg(string input, int x, int y);
+```
 Draws background with image file form the (x,y) point
+
 Example:
 ```cpp
 win.draw_bg("background.jpg", 100, 100);
 ```
 
-### `draw_point(int x, int y, RGB color)`  
+#### `draw_point`  
+```cpp
+draw_point(int x, int y, RGB color);
+```
 Draws a point at (x,y) point with specified color.
+
 Example:
 ```cpp
 win.draw_point(100, 100, BLUE);
 ```
 
-### `draw_line(int x1, int y1, int x2, int y2, RGB color)`  
+#### `draw_line`  
+```cpp
+draw_line(int x1, int y1, int x2, int y2, RGB color);
+```
 Draws a line from point (x1,y1) to (x2,y2) with specified color.
+
 Example:
 ```cpp
 win.draw_line(0, 0, 100, 100, RED);
 ```
 
-### `draw_rect(int x, int y, int width, int height, RGB color)`  
+#### `draw_rect`  
+```cpp
+draw_rect(int x, int y, int width, int height, RGB color);
+```
 Draws a rectangle from point (x,y) with specified width, height, color.
+
 Example:
 ```cpp
 win.draw_rect(100, 100, 50, 100, BLUE);
 ```
 
-### `fill_rect(int x, int y, int width, int height, RGB color)`  
+#### `fill_rect`  
+```cpp
+fill_rect(int x, int y, int width, int height, RGB color);
+```
 Draws a rectangle from point (x,y) with specified width, height filled with color.
+
 Example:
 ```cpp
 win.fill_rect(100, 100, 50, 100, BLUE);
 ```
 
-### `update_screen()`  
+#### `update_screen`  
+```cpp
+update_screen();
+```
 Updates the window to the drawings.(call this method after all of your calls to draw or fill methods to update the screen) 
+
 Example:
 ```cpp
 win.update_screen();
 ```
 
-### `clear()`  
+#### `clear`  
+```cpp
+clear();
+```
 Clears the entire screen.
+
 Example:
 ```cpp
 win.clear();
 ```
 
-### `pollForEvent()`  
+#### `pollForEvent`  
+```cpp
+pollForEvent();
+```
 Returns the last event happened in window
+
+Example:
 ```cpp
 Event event = win.pollForEvent();
 ```
 
-# `RGB`
+## `RGB`
 Create an object of this class to define new colors
 
-### `RGB(int r, int g, int b)`  
+#### `RGB`  
+```cpp
+RGB(int r, int g, int b)
+```
 Create an object of RGB.
+
 Example:
 ```cpp
 RGB PERSIAN_BLUE(28, 57, 187);
 ```
 
-# `Event`
+## `Event`
 Event objects are returned by window _pollForEvent_ method. You can get event data or event type from event.
 
-### `type()`  
+#### `type`  
+```cpp
+type();
+```
 Returns type of event.  
 It can be one the following types:  
 * `NA`: Returned when no event has been happened in window.
@@ -107,27 +167,42 @@ It can be one the following types:
 * `MMOTION`: Returned mouse cursor moved.
 * `KEY_PRESS`: Returned a keyboard key pressed.
 
-### `mouseX()`  
+#### `mouseX`  
+```cpp
+mouseX();
+```
 Returns the recent mouse horizontal location in window.  
 Returns `-1` if event is a keyboard key press.
+
+Example:
 ```cpp
 int mouse_x_location;
 if(event.type() == LCLICK )
    mouse_x_location = event.mouseX();
 ```
 
-### `mouseY()`  
+#### `mouseY`  
+```cpp
+mouseY();
+```
 Returns the recent mouse vertical location in window.  
 Returns `-1` if event is a keyboard key press.
+
+Example:
 ```cpp
 int mouse_y_location;
 if(event.type() == MMOTION )
    mouse_y_location = event.mouseX();
 ```
 
-### `pressedKey()`  
+#### `pressedKey`  
+```cpp
+pressedKey();
+```
 Returns the character of pressed keyboard key.  
 Returns `-1` if event is not a keyboard key press.
+
+Example:
 ```cpp
 char pressedChar;
 if(event.type() == KEY_PRESS )
