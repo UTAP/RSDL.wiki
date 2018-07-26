@@ -1,6 +1,6 @@
 In order to use RSDL you have to install SDL2 library on your system.
 
-## Mac OS users:
+## Mac OS users
 
 1. Download the latest SDL2 development library dmg file from the [SDL website](http://www.libsdl.org/download-2.0.php#source)
 (currently latest version is 2.0.6)
@@ -11,42 +11,51 @@ In order to use RSDL you have to install SDL2 library on your system.
 
 4. Now open these dmg files and copy **_SDL2.framework_**,**_SDL2_ttf.framework_** and **_SDL2_image.framework_** files to _/Library/Frameworks_
 
-### Mac OS (Install with brew)
+### Install with brew
 
-1. Install the brew:   
-    `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+1. Install the brew:  
+```bash
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
  
-2. Install SDL with brew:    
-   `brew install sdl2`   
-   `brew install sdl2_image`   
-   `brew install sdl2_ttf `    
+2. Install SDL with brew:
+```bash
+brew install sdl2
+brew install sdl2_image
+brew install sdl2_ttf
+```
 
-
-
-## Linux users:
+## Linux users
 
 1. Make sure you have the following _apt-get_ repo:‍ `http://us.archive.ubuntu.com/ubuntu` and your _apt-get_ packages list is up to date.
 
 1.1. Open your repos list with the following command:
-     
-       sudo nano /etc/apt/sources.list
+```bash
+sudo nano /etc/apt/sources.list
+```
 
 1.2. Ensure that following line exists in the file, if it does not exists, add it to the file:
-   
-       deb http://us.archive.ubuntu.com/ubuntu trusty main universe
+```bash
+deb http://us.archive.ubuntu.com/ubuntu trusty main universe
+```
 
 1.3. Update your _apt-get_ packages list:
-
-      sudo apt-get update
+```bash
+sudo apt-get update
+```
 
 2. Run command below to install SDL2, SDL2_image and SDL2_ttf packages  
-
-       sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev 
+```bash
+sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev 
+```
 
 ## Test Installation
-To test your installation download or clone the repository (from this [link](../)) and go into the downloaded directory, then run the make command to build the test file.
-finally running `./test` should come up with a window with UT background.
 
-      cd RSDL   
-      make    
-      ./test
+To test your installation download or clone the repository (from this [link](../)) and go into the downloaded directory, then run the `make` command to build the test file.  
+Finally running `./test` should come up with a window with UT background.
+
+```bash
+cd RSDL   
+make    
+./test
+```
