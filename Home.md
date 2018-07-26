@@ -1,1 +1,3 @@
-A wrapper for SDL2 library.
+RSDL
+===
+a SDL2 wrapper
