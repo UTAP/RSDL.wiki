@@ -1,137 +1,143 @@
 <details>
 <summary>Table of Contents</summary>
 
+* [`Point`](#point)
+    * [`Point`](#point)
+* [`RGB`](#rgb)
+    * [`RGB`](#rgb)
 * [`Window`](#window)
-    * [`draw_bmp`](#draw_bmp)
-    * [`draw_png`](#draw_png)
-    * [`draw_png`](#draw_png)
+    * [`draw_img`](#draw_img)
     * [`show_text`](#show_text)
-    * [`draw_bg`](#draw_bg)
     * [`draw_point`](#draw_point)
     * [`draw_line`](#draw_line)
     * [`draw_rect`](#draw_rect)
     * [`fill_rect`](#fill_rect)
+    * [`fill_circle`](#fill_circle)
     * [`update_screen`](#update_screen)
     * [`clear`](#clear)
-    * [`pollForEvent`](#pollforevent)
-* [`RGB`](#rgb)
-    * [`RGB`](#rgb)
+    * [`poll_for_event`](#poll_for_event)
 * [`Event`](#event)
-    * [`type`](#type)
-    * [`mouseX`](#mousex)
-    * [`mouseY`](#mousey)
-    * [`pressedKey`](#pressedkey)
+    * [`get_type`](#get_type)
+    * [`get_mouse_position`](#get_mouse_position)
+    * [`get_pressed_key`](#get_pressed_key)
+* [Miscellaneous](#miscellaneous)
+    * [`delay`](#delay)
 </details>
 
 ---
 
+## `Point`
+A struct to store points and coordination
+
+#### `Point`  
+```cpp
+Point(int x, int y);
+```
+Create an object of Point.
+
+Example:
+```cpp
+Point P(10, 20);
+```
+
+## `RGB`
+A struct to store colors in Red-Green_Blue format
+
+#### `RGB`  
+```cpp
+RGB(int r, int g, int b)
+```
+Create an object of RGB.
+
+Example:
+```cpp
+RGB PERSIAN_BLUE(28, 57, 187);
+```
+
 ## `Window`
 
-#### `draw_bmp`  
+#### `draw_img`  
 ```cpp
-draw_bmp(string filename, int x, int y, int width, int height);
+draw_img(string filename, Point src = Point(0, 0), Point size = Point(0, 0), double angle = 0, bool flip_horizontal = false, bool flip_vertical = false);
 ```
-draw_bmp(string filename, int x, int y, int width, int height)
-Draws a bmp file with the specified width and height. Top left point of image will be at (x,y).  
+Draws an image file with the specified properties. Top-left corner of image will be at `src`, so bottom-right corner of it will be at `src + size`. You can specify an `angle` in degree to rotate picture around its center clockwise. Also, you can flip picture horizontally or vertically.
 
 Example:
 ```cpp
-win.draw_bmp("myimage.bmp", 100, 100, 150, 150);
-```
-
-#### `draw_png`  
-```cpp
-draw_png(string filename, int x, int y, int width, int height);
-```
-Draws a png file like `draw_bmp` method.  
-
-Example:
-```cpp
-win.draw_png("myimage.bmp", 100, 100, 150, 150);
-```
-
-#### `draw_png`  
-```cpp
-draw_png(string filename, int x, int y, int width, int height, int angle);
-```
-Draws a png file like `draw_png` method with specified angle.  
-
-Example:
-```cpp
-win.draw_png("myimage.bmp", 100, 100, 150, 150, 45);
+win.draw_bmp("myimage.bmp", Point(0, 0), Point(10, 10));
 ```
 
 #### `show_text`  
 ```cpp
-show_text(string input, int x, int y, RGB color, string fontAddress, int size);
+show_text(string input, Point src, RGB color = WHITE, string fontAddress = "FreeSans.ttf", int size = 24);
 ```
-Shows the _input_ string at (x,y) with specified color, font and size.  
+Shows the _input_ string starting from `src` with specified color, font and size.
 
 Example:
 ```cpp
-win.show_text("Hello", 100, 100, RED, "FreeSans.ttf", 14);
-```
-
-#### `draw_bg`  
-```cpp
-draw_bg(string input, int x, int y);
-```
-Draws background with image file form the (x,y) point
-
-Example:
-```cpp
-win.draw_bg("background.jpg", 100, 100);
+win.show_text("Hello", Point(100, 100), RED, "FreeSans.ttf", 14);
 ```
 
 #### `draw_point`  
 ```cpp
-draw_point(int x, int y, RGB color);
+draw_point(Point p, RGB color = WHITE);
 ```
-Draws a point at (x,y) point with specified color.
+Draws a point with specified color.
 
 Example:
 ```cpp
-win.draw_point(100, 100, BLUE);
+win.draw_point(Point(100, 100), BLUE);
 ```
 
 #### `draw_line`  
 ```cpp
-draw_line(int x1, int y1, int x2, int y2, RGB color);
+draw_line(Point src, Point dst, RGB color = WHITE);
 ```
-Draws a line from point (x1,y1) to (x2,y2) with specified color.
+Draws a line from point `src` to point `dst` with specified color.
 
 Example:
 ```cpp
-win.draw_line(0, 0, 100, 100, RED);
+win.draw_line(Point(0, 0), Point(100, 100), RED);
 ```
 
 #### `draw_rect`  
 ```cpp
-draw_rect(int x, int y, int width, int height, RGB color);
+draw_rect(Point src, Point size, RGB color = WHITE, unsigned int line_width = 4);
 ```
-Draws a rectangle from point (x,y) with specified width, height, color.
+Draws a rectangle with specified line_width and color. Top-left corner of rectangle will be at `src`, so bottom-right corner of it will be at `src + size`.
 
 Example:
 ```cpp
-win.draw_rect(100, 100, 50, 100, BLUE);
+win.draw_rect(Point(100, 100), Point(50, 100), BLUE);
 ```
 
 #### `fill_rect`  
 ```cpp
-fill_rect(int x, int y, int width, int height, RGB color);
+fill_rect(Point src, Point size, RGB color = WHITE);
 ```
-Draws a rectangle from point (x,y) with specified width, height filled with color.
+Draws a filled rectangle with specified color. Top-left corner of rectangle will be at `src`, so bottom-right corner of it will be at `src + size`.
 
 Example:
 ```cpp
-win.fill_rect(100, 100, 50, 100, BLUE);
+win.fill_rect(Point(100, 100), Point(50, 100), BLUE);
+```
+
+#### `fill_circle`  
+```cpp
+fill_circle(Point center, int radius, RGB color);
+```
+Draws a filled circle with specified color, center and radius.
+
+Example:
+```cpp
+win.fill_circle(Point(100, 100), 10, BLUE);
 ```
 
 #### `update_screen`  
 ```cpp
 update_screen();
 ```
-Updates the window to the drawings.(call this method after all of your calls to draw or fill methods to update the screen) 
+Updates the window to the drawings. Call this method after all of your calls to draw or fill methods to update the screen.
 
 Example:
 ```cpp
@@ -149,37 +155,24 @@ Example:
 win.clear();
 ```
 
-#### `pollForEvent`  
+#### `poll_for_event`  
 ```cpp
-pollForEvent();
+poll_for_event();
 ```
-Returns the last event happened in window
+Returns the last event happened in window.
 
 Example:
 ```cpp
-Event event = win.pollForEvent();
-```
-
-## `RGB`
-Create an object of this class to define new colors
-
-#### `RGB`  
-```cpp
-RGB(int r, int g, int b)
-```
-Create an object of RGB.
-
-Example:
-```cpp
-RGB PERSIAN_BLUE(28, 57, 187);
+Event event = win.poll_for_event();
 ```
 
 ## `Event`
-Event objects are returned by window _pollForEvent_ method. You can get event data or event type from event.
+Event objects are returned by window _poll_for_event_ method  
+You can get event data or event type from event.
 
-#### `type`  
+#### `get_type`  
 ```cpp
-type();
+get_type();
 ```
 Returns type of event.  
 It can be one the following types:  
@@ -188,40 +181,28 @@ It can be one the following types:
 * `RCLICK`: Returned when mouse right button clicked.
 * `LRELEASE`: Returned when mouse left button released.
 * `RRELEASE`: Returned when mouse right button released.
-* `MMOTION`: Returned mouse cursor moved.
-* `KEY_PRESS`: Returned a keyboard key pressed.
+* `MMOTION`: Returned when mouse cursor moved.
+* `KEY_PRESS`: Returned when a keyboard key pressed.
+* `QUIT`: Returned when a quit from program command was issued.
 
-#### `mouseX`  
+#### `get_mouse_position`  
 ```cpp
-mouseX();
-```
-Returns the recent mouse horizontal location in window.  
-Returns `-1` if event is a keyboard key press.
-
-Example:
-```cpp
-int mouse_x_location;
-if(event.type() == LCLICK )
-   mouse_x_location = event.mouseX();
-```
-
-#### `mouseY`  
-```cpp
-mouseY();
+get_mouse_position();
 ```
 Returns the recent mouse vertical location in window.  
+Returns relative valuse if event is a mouse motion.  
 Returns `-1` if event is a keyboard key press.
 
 Example:
 ```cpp
 int mouse_y_location;
-if(event.type() == MMOTION )
-   mouse_y_location = event.mouseX();
+if(event.get_type() == LCLICK )
+   Point p = event.get_mouse_position();
 ```
 
-#### `pressedKey`  
+#### `get_pressed_key`  
 ```cpp
-pressedKey();
+get_pressed_key();
 ```
 Returns the character of pressed keyboard key.  
 Returns `-1` if event is not a keyboard key press.
@@ -229,6 +210,19 @@ Returns `-1` if event is not a keyboard key press.
 Example:
 ```cpp
 char pressedChar;
-if(event.type() == KEY_PRESS )
-   pressedChar = event.pressedKey();
+if(event.get_type() == KEY_PRESS )
+   pressedChar = event.get_pressed_key();
+```
+
+## Miscellaneous
+
+#### `delay`
+```cpp
+delay(int millisecond);
+```
+Delays for given time in millisecond.
+
+Example:
+```cpp
+delay(40);  // equals 25fps
 ```
