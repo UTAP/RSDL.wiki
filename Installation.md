@@ -1,3 +1,15 @@
+<details>
+<summary>Table of Contents</summary>
+
+* [Mac OS users](#mac-os-users)
+    * [Install with HomeBrew](#install-with-homebrew)
+    * [Manual Install](#manual-install)
+* [Linux users](#linux-users)
+* [Test Installation](#test-installation)
+</details>
+
+---
+
 In order to use RSDL you have to install SDL2 library on your system.
 
 ## Mac OS users
@@ -88,13 +100,14 @@ sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev
 g++ [your cpp files] rsdl.cpp -l SDL2 -l SDL2_image -l SDL2_ttf
 ```
 
-## Test Installation
+# Test Installation
 
 To test your installation download or clone the repository (from this [link](../)) and go into the downloaded directory, then run the `make` command to build the test file.  
-Finally running `./test.out` should come up with a window with UT background.
+Finally running `./test.out` should come up with a window with UT background. `./examle.out` is another example.
 
 ```bash
 cd RSDL   
 make    
 ./test.out
+./example.out
 ```
