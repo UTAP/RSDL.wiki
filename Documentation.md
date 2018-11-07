@@ -196,7 +196,7 @@ Returns `-1` if event is a keyboard key press.
 Example:
 ```cpp
 int mouse_y_location;
-if(event.get_type() == LCLICK )
+if(event.get_type() == Event::LCLICK )
    Point p = event.get_mouse_position();
 ```
 
@@ -210,7 +210,7 @@ Returns `-1` if event is not a keyboard key press.
 Example:
 ```cpp
 char pressedChar;
-if(event.get_type() == KEY_PRESS )
+if(event.get_type() == Event::KEY_PRESS )
    pressedChar = event.get_pressed_key();
 ```
 
