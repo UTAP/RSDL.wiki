@@ -230,7 +230,7 @@ switch(type) {
 }
 ```
 
-you can use these three methods to perform event handling like this:
+you can use the methods introduce so far to perform event handling like this:
 ```cpp
 while(win.has_pending_event()) {
     Event event = win.poll_for_event();
