@@ -93,7 +93,7 @@ This will draw "my_image.bmp", on the top-left of the window in a rectangle of 2
 ```cpp
 show_text(string input, Point src, RGB color = WHITE, string fontAddress = "FreeSans.ttf", int size = 24);
 ```
-Shows the _input_ string starting from `src` with specified color, font and size.
+Shows the _input_ string starting from `src` with the specified color, font and size.
 
 Example:
 ```cpp
@@ -104,7 +104,7 @@ win.show_text("Hello", Point(100, 100), RED, "FreeSans.ttf", 14);
 ```cpp
 draw_point(Point p, RGB color = WHITE);
 ```
-Draws a point with specified color.
+Draws a point with the specified color.
 
 Example:
 ```cpp
@@ -124,20 +124,20 @@ win.draw_line(Point(0, 0), Point(100, 100), RED);
 
 #### `draw_rect`  
 ```cpp
-draw_rect(Point src, Point size, RGB color = WHITE, unsigned int line_width = 4);
+draw_rect(Rectangle rect, RGB color = WHITE, unsigned int line_width = 4);
 ```
-Draws a rectangle with specified line_width and color. Top-left corner of rectangle will be at `src`, so bottom-right corner of it will be at `src + size`.
+Draws a rectangle with the specified line_width and color. This will only draw the borders of the rectangle, i.e. the rectangle will be hollow. To draw a filled rectangle, use `fill_rect`.
 
 Example:
 ```cpp
-win.draw_rect(Point(100, 100), Point(50, 100), BLUE);
+win.draw_rect(Rectangle(100, 100, 50, 50), BLUE);
 ```
 
 #### `fill_rect`  
 ```cpp
-fill_rect(Point src, Point size, RGB color = WHITE);
+fill_rect(Rectangle rect, RGB color = WHITE);
 ```
-Draws a filled rectangle with specified color. Top-left corner of rectangle will be at `src`, so bottom-right corner of it will be at `src + size`.
+Draws a filled rectangle with specified color.
 
 Example:
 ```cpp
