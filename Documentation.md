@@ -33,7 +33,7 @@ A struct to store points and coordinates
 ```cpp
 Point(int x, int y);
 ```
-Create an object of Point. Please note that the y coordinate has a different behaviour in the computer world, than in the math world. The y coordinates grows downwards in computer graphics; Meaning that if a point has a higher y, it will be drawn lower in the screen.
+Create a Point object. Please note that the y coordinate has a different behaviour in the computer world, than in the math world. The y coordinates grows downwards in computer graphics; Meaning that if a point has a higher y, it will be drawn lower in the screen.
 
 Example:
 ```cpp
