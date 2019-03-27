@@ -181,7 +181,7 @@ win.clear();
 ```cpp
 bool has_pending_event();
 ```
-Checks whether or not there are any events in the event queue. Returns true if there are.
+Checks whether or not there are any unprocessed events waiting in the event queue. Returns true if there are.
 
 ```cpp
 bool pending_event_exists = win.has_pending_event();
