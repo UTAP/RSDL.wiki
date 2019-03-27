@@ -78,7 +78,7 @@ RGB PERSIAN_BLUE(28, 57, 187);
 
 #### `draw_img`  
 ```cpp
-draw_img(string filename, Rectangle dst = NULL_RECT, Rectangle src = NULL_RECT, double angle = 0, bool flip_horizontal = false, bool flip_vertical = false);
+void draw_img(string filename, Rectangle dst = NULL_RECT, Rectangle src = NULL_RECT, double angle = 0, bool flip_horizontal = false, bool flip_vertical = false);
 ```
 Draws an image with the specified properties. `dst` specifies the part of the window on which the image will be drawn. `src` specifies the part of the image that you want cropped-out and drawn. If any of these Rectangle are the NULL_RECT, then the entire window/image will be selected. So if `dst` is NULL_RECT, then the image will be drawn over the entire window, and if `src` is NULL_RECT, then all of the image is selected (nothing is cropped out). `angle` is how much the picture must be rotated clockwise. The unit of measurement is degrees.
 `flip_horizontal` and `flip_vertical` indicate whether the image must be flipped horizontally or vertically, as their name suggests.
@@ -91,7 +91,7 @@ This will draw "my_image.bmp", on the top-left of the window in a rectangle of 2
 
 #### `show_text`  
 ```cpp
-show_text(string input, Point src, RGB color = WHITE, string fontAddress = "FreeSans.ttf", int size = 24);
+void show_text(string input, Point src, RGB color = WHITE, string fontAddress = "FreeSans.ttf", int size = 24);
 ```
 Shows the _input_ string starting from `src` with the specified color, font and size.
 
@@ -102,7 +102,7 @@ win.show_text("Hello", Point(100, 100), RED, "FreeSans.ttf", 14);
 
 #### `draw_point`  
 ```cpp
-draw_point(Point p, RGB color = WHITE);
+void draw_point(Point p, RGB color = WHITE);
 ```
 Draws a point with the specified color.
 
@@ -113,9 +113,9 @@ win.draw_point(Point(100, 100), BLUE);
 
 #### `draw_line`  
 ```cpp
-draw_line(Point src, Point dst, RGB color = WHITE);
+void draw_line(Point src, Point dst, RGB color = WHITE);
 ```
-Draws a line from point `src` to point `dst` with specified color.
+Draws a line from point `src` to point `dst` with the specified color.
 
 Example:
 ```cpp
@@ -124,7 +124,7 @@ win.draw_line(Point(0, 0), Point(100, 100), RED);
 
 #### `draw_rect`  
 ```cpp
-draw_rect(Rectangle rect, RGB color = WHITE, unsigned int line_width = 4);
+void draw_rect(Rectangle rect, RGB color = WHITE, unsigned int line_width = 4);
 ```
 Draws a rectangle with the specified line_width and color. This will only draw the borders of the rectangle, i.e. the rectangle will be hollow. To draw a filled rectangle, use `fill_rect`.
 
@@ -135,9 +135,9 @@ win.draw_rect(Rectangle(100, 100, 50, 50), BLUE);
 
 #### `fill_rect`  
 ```cpp
-fill_rect(Rectangle rect, RGB color = WHITE);
+void fill_rect(Rectangle rect, RGB color = WHITE);
 ```
-Draws a filled rectangle with specified color.
+Draws a filled rectangle with the specified color.
 
 Example:
 ```cpp
@@ -146,9 +146,9 @@ win.fill_rect(Point(100, 100), Point(50, 100), BLUE);
 
 #### `fill_circle`  
 ```cpp
-fill_circle(Point center, int radius, RGB color);
+void fill_circle(Point center, int radius, RGB color);
 ```
-Draws a filled circle with specified color, center and radius.
+Draws a filled circle with the specified color, center and radius.
 
 Example:
 ```cpp
@@ -157,9 +157,9 @@ win.fill_circle(Point(100, 100), 10, BLUE);
 
 #### `update_screen`  
 ```cpp
-update_screen();
+void update_screen();
 ```
-Updates the window to the drawings. Call this method after all of your calls to draw or fill methods to update the screen.
+Updates the window to show the effect of all the methods that have visually manipulated the window. Call this method after all of your calls to draw, fill, or show methods to update the screen. 
 
 Example:
 ```cpp
@@ -168,7 +168,7 @@ win.update_screen();
 
 #### `clear`  
 ```cpp
-clear();
+void clear();
 ```
 Clears the entire screen.
 
@@ -177,35 +177,76 @@ Example:
 win.clear();
 ```
 
+### `has_pending_event`
+```cpp
+bool has_pending_event();
+```
+Checks whether or not there are any unprocessed events. Returns true if there are.
+
+```cpp
+bool pending_event_exists = win.has_pending_event();
+```
+
 #### `poll_for_event`  
 ```cpp
 poll_for_event();
 ```
-Returns the last event happened in window.
+Returns the last event that has occured in window, and removes it from the event queue. If no events have occured since the last call to `poll_for_event`, an event will be returned whose `Event::get_type()` method will return `NA`. But this is not a reliable behavior and it is recommended that you check for the existence of events using `Window::has_pending_event()`.
+
 
 Example:
 ```cpp
-Event event = win.poll_for_event();
+Event last_event = win.poll_for_event();
 ```
+
 
 ## `Event`
 Event objects are returned by window _poll_for_event_ method  
 You can get event data or event type from event.
 
-#### `get_type`  
-```cpp
-get_type();
-```
 Returns type of event.  
 It can be one the following types:  
-* `NA`: Returned when no event has been happened in window.
-* `LCLICK`: Returned when mouse left button clicked.
-* `RCLICK`: Returned when mouse right button clicked.
-* `LRELEASE`: Returned when mouse left button released.
-* `RRELEASE`: Returned when mouse right button released.
-* `MMOTION`: Returned when mouse cursor moved.
-* `KEY_PRESS`: Returned when a keyboard key pressed.
+* `NA`: Returned when no event has occured in the window since the last call to `poll_for_event`.
+* `LCLICK`: Returned when mouse left button was clicked.
+* `RCLICK`: Returned when mouse right button was clicked.
+* `LRELEASE`: Returned when mouse left button is released.
+* `RRELEASE`: Returned when mouse right button is released.
+* `MMOTION`: Returned when the mouse cursor moves.
+* `KEY_PRESS`: Returned when a keyboard key was pressed.
+* `KEY_RELEASE`: Returned when a keyboard key was released.
 * `QUIT`: Returned when a quit from program command was issued.
+
+
+#### `get_type`  
+```cpp
+Event::EventType type = get_type();
+switch(type) {
+    case Event::LCLICK:
+        //handle left-click
+        break;
+    .
+    .
+    .
+}
+```
+
+you can use these three methods to perform event handling like this:
+```cpp
+while(win.has_pending_event()) {
+    Event event = win.poll_for_event();
+    switch(event.get_type()) {
+        case Event::LCLICK:
+            //handle left-click
+            break;
+        .
+        .
+        .
+    }
+
+}
+
+```
+
 
 #### `get_mouse_position`  
 ```cpp
