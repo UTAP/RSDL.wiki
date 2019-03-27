@@ -77,7 +77,10 @@ RGB PERSIAN_BLUE(28, 57, 187);
 ## `Window`
 
 ### `Window`
-blabla
+```cpp
+Window(int width = 640, int height = 480, string title = "RSDL")
+```
+Creates a window with the given width, height, and title.
 
 #### `draw_img`  
 ```cpp
