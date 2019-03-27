@@ -20,6 +20,11 @@
     * [`clear`](#clear)
     * [`get_width`](#get_width)
     * [`get_height`](#get_height)
+    * [`play_sound_effect`](#play_sound_effect)
+    * [`play_music`](#play_music)
+    * [`pause_music`](#pause_music)
+    * [`resume_music`](#resume_music)
+    * [`stop_music`](#stop_music)
     * [`has_pending_event`](#has_pending_event)
     * [`poll_for_event`](#poll_for_event)
 * [`Event`](#event)
@@ -199,6 +204,36 @@ Returns the width of the window.
 int get_height();
 ```
 Returns the height of the window.
+
+### `play_sound_effect`
+```cpp
+void play_sound_effect(string filename);
+```
+Plays the music file with name `filename`. This is only suitable for short-duration files, a.k.a. sound effects. the only supported format is .wav.
+
+### `play_music`
+```cpp
+void play_music(string filename);
+```
+Plays the music file with name `filename`. This is suitable for background music of long durations. only one music can be played at a time, and if the function is called twice, the first music will be stopped before playing the new one. If a music with the same filename was paused using `pause_music`, it will resume playing the music. If you want the music to start playing from the beginning, you should use `stop_music` first.
+
+### `pause_music`
+```cpp
+void pause_music();
+```
+Pauses the currently playing music, if there is any.
+
+### `resume_music`
+```cpp
+void resume_music();
+```
+Resumes the currently paused music, if there is any.
+
+### `stop_music()`
+```cpp
+void stop_music();
+```
+Stops the current music. Calling `play_music` with the filename it was called with the last time, will play the music from the beginning.
 
 
 ### `has_pending_event`
