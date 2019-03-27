@@ -27,7 +27,7 @@
 ---
 
 ## `Point`
-A struct to store points and coordination
+A struct to store points and coordinates
 
 #### `Point`  
 ```cpp
