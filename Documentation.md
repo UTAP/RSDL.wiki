@@ -189,7 +189,7 @@ bool pending_event_exists = win.has_pending_event();
 
 #### `poll_for_event`  
 ```cpp
-poll_for_event();
+Event poll_for_event();
 ```
 Returns the last event that has occured in window, and removes it from the event queue. If no events have occured since the last call to `poll_for_event`, an event will be returned whose `Event::get_type()` method will return `NA`. But this is not a reliable behavior and it is recommended that you check for the existence of events using `Window::has_pending_event()`.
 
