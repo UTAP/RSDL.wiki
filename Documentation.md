@@ -44,14 +44,19 @@ A struct representing a rectangle, mainly used to specify where images must be d
 
 ### `Rectangle`
 ```cpp
-Rectangle(int x, int y, int w, int h);
+Rectangle(int x, int y, int w, int h)
 ```
-constructs a rectangle with (x,y) as its top-left corner, w as its width, and h as its height.
+Constructs a rectangle with (x,y) as its top-left corner, w as its width, and h as its height.
 
 ```cpp
 Rectangle(Point top_left, int w, int h)
 ```
-constructs a rectangle with `top_left` as its top-left corner, w as its width, and h as its height. handy in case you already have a Point representing the top-left of the rectangle.
+Constructs a rectangle with `top_left` as its top-left corner, w as its width, and h as its height. handy in case you already have a Point representing the top-left of the rectangle.
+
+```cpp
+Rectangle(Point top_left, Point bottom_right)
+```
+Pretty self-explanatory! handy if you already have the two Points and don't want to unpack them.
 
 ## `RGB`
 A struct to store colors in Red-Green-Blue format
