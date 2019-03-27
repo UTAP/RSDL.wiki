@@ -48,6 +48,10 @@ Rectangle(int x, int y, int w, int h);
 ```
 constructs a rectangle with (x,y) as its top-left corner, w as its width, and h as its height.
 
+```cpp
+Rectangle(Point top_left, int w, int h)
+```
+constructs a rectangle with `top_left` as its top-left corner, w as its width, and h as its height. handy in case you already have a Point representing the top-left of the rectangle.
 
 ## `RGB`
 A struct to store colors in Red-Green-Blue format
