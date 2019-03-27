@@ -41,7 +41,7 @@ Point P(10, 20);
 ```
 
 ## `RGB`
-A struct to store colors in Red-Green_Blue format
+A struct to store colors in Red-Green-Blue format
 
 #### `RGB`  
 ```cpp
