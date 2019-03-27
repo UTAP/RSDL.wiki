@@ -18,12 +18,16 @@
     * [`fill_circle`](#fill_circle)
     * [`update_screen`](#update_screen)
     * [`clear`](#clear)
+    * [`get_width`](#get_width)
+    * [`get_height`](#get_height)
+    * [`has_pending_event`](#has_pending_event)
     * [`poll_for_event`](#poll_for_event)
 * [`Event`](#event)
     * [`get_type`](#get_type)
     * [`get_mouse_position`](#get_mouse_position)
     * [`get_pressed_key`](#get_pressed_key)
 * [Miscellaneous](#miscellaneous)
+    * [`get_current_mouse_position`](#get_current_mouse_position)
     * [`delay`](#delay)
 </details>
 
