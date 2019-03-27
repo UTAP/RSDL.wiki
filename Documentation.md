@@ -80,13 +80,14 @@ RGB PERSIAN_BLUE(28, 57, 187);
 ```cpp
 draw_img(string filename, Rectangle dst = NULL_RECT, Rectangle src = NULL_RECT, double angle = 0, bool flip_horizontal = false, bool flip_vertical = false);
 ```
-Draws an image with the specified properties. `dst` specifies the part of the window on which the image will be drawn. `src` specifies the part of the image that you want cropped-out and drawn. If any of these Rectangle are the NULL_RECT, then the entire window/image will be selected. So if `dst` is NULL_RECT, then the image will be drawn over the entire window, and if `src` is NULL_RECT, then all of the image is selected (nothing is cropped out). `angle` is how much the picture must be rotated clockwise. the unit of measurement is degrees.
+Draws an image with the specified properties. `dst` specifies the part of the window on which the image will be drawn. `src` specifies the part of the image that you want cropped-out and drawn. If any of these Rectangle are the NULL_RECT, then the entire window/image will be selected. So if `dst` is NULL_RECT, then the image will be drawn over the entire window, and if `src` is NULL_RECT, then all of the image is selected (nothing is cropped out). `angle` is how much the picture must be rotated clockwise. The unit of measurement is degrees.
 `flip_horizontal` and `flip_vertical` indicate whether the image must be flipped horizontally or vertically, as their name suggests.
 
 Example:
 ```cpp
-win.draw_bmp("myimage.bmp", Point(0, 0), Point(10, 10));
+win.draw_bmp("myimage.bmp", Rectangle(0,0,200,200));
 ```
+This will draw "my_image.bmp", on the top-left of the window in a rectangle of 200 width and height.
 
 #### `show_text`  
 ```cpp
