@@ -224,6 +224,11 @@ Event last_event = win.poll_for_event();
 Event objects are returned by window _poll_for_event_ method  
 You can get event data or event type from event.
 
+### `get_type`
+```cpp
+EventType get_type();
+```
+
 Returns type of event.  
 It can be one the following types:  
 * `NA`: Returned when no event has occured in the window since the last call to `poll_for_event`.
@@ -237,7 +242,6 @@ It can be one the following types:
 * `QUIT`: Returned when a quit from program command was issued.
 
 
-### `get_type`  
 ```cpp
 Event::EventType type = get_type();
 switch(type) {
@@ -270,7 +274,7 @@ while(win.has_pending_event()) {
 
 ### `get_mouse_position`  
 ```cpp
-get_mouse_position();
+Point get_mouse_position();
 ```
 Returns the mouse position in window, at the time of the event.  
 Returns relative valuse if event is a mouse motion.  
@@ -285,7 +289,7 @@ if(event.get_type() == Event::LCLICK )
 
 ### `get_pressed_key`  
 ```cpp
-get_pressed_key();
+char get_pressed_key();
 ```
 Returns the character value associated with the pressed keyboard key. This method will have undefined behavior if the pressed key does not have a corresponding ASCII character (for example, the arrow keys). 
 Returns `-1` if event is not a keyboard key press.
