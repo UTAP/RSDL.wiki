@@ -65,7 +65,7 @@ A struct to store colors in Red-Green-Blue format
 ```cpp
 RGB(int r, int g, int b)
 ```
-Create an object of RGB.
+Create an RGB object.
 
 Example:
 ```cpp
