@@ -76,6 +76,9 @@ RGB PERSIAN_BLUE(28, 57, 187);
 
 ## `Window`
 
+### `Window`
+blabla
+
 #### `draw_img`  
 ```cpp
 void draw_img(string filename, Rectangle dst = NULL_RECT, Rectangle src = NULL_RECT, double angle = 0, bool flip_horizontal = false, bool flip_vertical = false);
@@ -295,7 +298,7 @@ Returns the current position of the mouse.
 
 #### `delay`
 ```cpp
-delay(int milliseconds);
+void delay(int milliseconds);
 ```
 stops the execution of the programs for a duration of `milliseconds` milliseconds.
 
