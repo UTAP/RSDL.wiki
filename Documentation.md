@@ -252,7 +252,7 @@ while(win.has_pending_event()) {
 ```cpp
 get_mouse_position();
 ```
-Returns the recent mouse vertical location in window.  
+Returns the recent mouse location in window.  
 Returns relative valuse if event is a mouse motion.  
 Returns `-1` if event is a keyboard key press.
 
@@ -267,25 +267,35 @@ if(event.get_type() == Event::LCLICK )
 ```cpp
 get_pressed_key();
 ```
-Returns the character of pressed keyboard key.  
+Returns the character value associated with the pressed keyboard key. This method will have undefined behavior if the pressed key does not have a corresponding ASCII character (for example, the arrow keys). 
 Returns `-1` if event is not a keyboard key press.
 
 Example:
 ```cpp
 char pressedChar;
-if(event.get_type() == Event::KEY_PRESS )
-   pressedChar = event.get_pressed_key();
+if(event.get_type() == Event::KEY_PRESS ) {
+   pressed_char = event.get_pressed_key();
+   if (pressed_char == 'w') {
+      //handle pressing of the 'w' key 
+   }
+   .
+   .
+   .
+}
 ```
 
 ## Miscellaneous
 
 #### `delay`
 ```cpp
-delay(int millisecond);
+delay(int milliseconds);
 ```
-Delays for given time in millisecond.
+stops the execution of the programs for a duration of `milliseconds` milliseconds.
 
 Example:
 ```cpp
-delay(40);  // equals 25fps
+while (...) {
+    win.draw_img("next_frame_of_animation");
+    delay(40);  // the animation will have 25fps
+}
 ```
