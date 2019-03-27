@@ -166,7 +166,7 @@ Example:
 win.fill_circle(Point(100, 100), 10, BLUE);
 ```
 
-###`update_screen`  
+### `update_screen`  
 ```cpp
 void update_screen();
 ```
@@ -188,13 +188,13 @@ Example:
 win.clear();
 ```
 
-### `get_width()`
+### `get_width`
 ```cpp
 int get_width();
 ```
 Returns the width of the window.
 
-### `get_height()`
+### `get_height`
 ```cpp
 int get_height();
 ```
