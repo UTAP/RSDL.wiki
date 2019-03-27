@@ -8,6 +8,7 @@
 * [`RGB`](#rgb)
     * [`RGB`](#rgb)
 * [`Window`](#window)
+    * [`Window`](##window)
     * [`draw_img`](#draw_img)
     * [`show_text`](#show_text)
     * [`draw_point`](#draw_point)
