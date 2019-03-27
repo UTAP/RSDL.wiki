@@ -209,13 +209,13 @@ Returns the height of the window.
 ```cpp
 void play_sound_effect(string filename);
 ```
-Plays the music file with name `filename`. This is only suitable for short-duration files, a.k.a. sound effects. the only supported format is .wav.
+Plays the music file with name `filename`. This is only suitable for short-duration files, a.k.a. sound effects. the only supported format is .wav. This function does not interfere with `play_music`. So you can have as many calls to `play_sound_effect` without disrupting the music which is played using `play_music`.
 
 ### `play_music`
 ```cpp
 void play_music(string filename);
 ```
-Plays the music file with name `filename`. This is suitable for background music of long durations. only one music can be played at a time, and if the function is called twice, the first music will be stopped before playing the new one. If a music with the same filename was paused using `pause_music`, it will resume playing the music. If you want the music to start playing from the beginning, you should use `stop_music` first.
+Plays the music file with name `filename`. This is suitable for background music of long durations. Only one music can be played at a time, and if the function is called twice, the first music will be stopped before playing the new one. If a music with the same filename was paused using `pause_music`, it will resume playing the music. If you want the music to start playing from the beginning, you should use `stop_music` first. 
 
 ### `pause_music`
 ```cpp
