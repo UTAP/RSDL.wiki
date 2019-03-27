@@ -3,6 +3,8 @@
 
 * [`Point`](#point)
     * [`Point`](#point)
+* [`Rectangle`](#rectangle)
+    * [`Rectangle`](#rectangle)
 * [`RGB`](#rgb)
     * [`RGB`](#rgb)
 * [`Window`](#window)
