@@ -230,7 +230,7 @@ switch(type) {
 }
 ```
 
-you can use the methods introduce so far to perform event handling like this:
+you can use the methods introduced so far to perform event handling like this:
 ```cpp
 while(win.has_pending_event()) {
     Event event = win.poll_for_event();
@@ -252,7 +252,7 @@ while(win.has_pending_event()) {
 ```cpp
 get_mouse_position();
 ```
-Returns the recent mouse location in window.  
+Returns the mouse position in window, at the time of the event.  
 Returns relative valuse if event is a mouse motion.  
 Returns `-1` if event is a keyboard key press.
 
@@ -285,6 +285,13 @@ if(event.get_type() == Event::KEY_PRESS ) {
 ```
 
 ## Miscellaneous
+
+### `get_current_mouse_position`
+```cpp
+Point get_current_mouse_position();
+```
+
+Returns the current position of the mouse.
 
 #### `delay`
 ```cpp
