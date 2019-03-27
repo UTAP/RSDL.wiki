@@ -8,7 +8,7 @@
 * [`RGB`](#rgb)
     * [`RGB`](#rgb)
 * [`Window`](#window)
-    * [`Window`](##window)
+    * [`Window`](#window)
     * [`draw_img`](#draw_img)
     * [`show_text`](#show_text)
     * [`draw_point`](#draw_point)
@@ -83,7 +83,7 @@ Window(int width = 640, int height = 480, string title = "RSDL")
 ```
 Creates a window with the given width, height, and title.
 
-#### `draw_img`  
+### `draw_img`  
 ```cpp
 void draw_img(string filename, Rectangle dst = NULL_RECT, Rectangle src = NULL_RECT, double angle = 0, bool flip_horizontal = false, bool flip_vertical = false);
 ```
@@ -96,7 +96,7 @@ win.draw_bmp("myimage.bmp", Rectangle(0,0,200,200));
 ```
 This will draw "my_image.bmp", on the top-left of the window in a rectangle of 200 width and height.
 
-#### `show_text`  
+### `show_text`  
 ```cpp
 void show_text(string input, Point src, RGB color = WHITE, string fontAddress = "FreeSans.ttf", int size = 24);
 ```
@@ -107,7 +107,7 @@ Example:
 win.show_text("Hello", Point(100, 100), RED, "FreeSans.ttf", 14);
 ```
 
-#### `draw_point`  
+### `draw_point`  
 ```cpp
 void draw_point(Point p, RGB color = WHITE);
 ```
@@ -118,7 +118,7 @@ Example:
 win.draw_point(Point(100, 100), BLUE);
 ```
 
-#### `draw_line`  
+### `draw_line`  
 ```cpp
 void draw_line(Point src, Point dst, RGB color = WHITE);
 ```
@@ -129,7 +129,7 @@ Example:
 win.draw_line(Point(0, 0), Point(100, 100), RED);
 ```
 
-#### `draw_rect`  
+### `draw_rect`  
 ```cpp
 void draw_rect(Rectangle rect, RGB color = WHITE, unsigned int line_width = 4);
 ```
@@ -140,7 +140,7 @@ Example:
 win.draw_rect(Rectangle(100, 100, 50, 50), BLUE);
 ```
 
-#### `fill_rect`  
+### `fill_rect`  
 ```cpp
 void fill_rect(Rectangle rect, RGB color = WHITE);
 ```
@@ -151,7 +151,7 @@ Example:
 win.fill_rect(Point(100, 100), Point(50, 100), BLUE);
 ```
 
-#### `fill_circle`  
+### `fill_circle`  
 ```cpp
 void fill_circle(Point center, int radius, RGB color);
 ```
@@ -162,7 +162,7 @@ Example:
 win.fill_circle(Point(100, 100), 10, BLUE);
 ```
 
-#### `update_screen`  
+###`update_screen`  
 ```cpp
 void update_screen();
 ```
@@ -173,7 +173,7 @@ Example:
 win.update_screen();
 ```
 
-#### `clear`  
+### `clear`  
 ```cpp
 void clear();
 ```
@@ -183,6 +183,19 @@ Example:
 ```cpp
 win.clear();
 ```
+
+### `get_width()`
+```cpp
+int get_width();
+```
+Returns the width of the window.
+
+### `get_height()`
+```cpp
+int get_height();
+```
+Returns the height of the window.
+
 
 ### `has_pending_event`
 ```cpp
@@ -224,7 +237,7 @@ It can be one the following types:
 * `QUIT`: Returned when a quit from program command was issued.
 
 
-#### `get_type`  
+### `get_type`  
 ```cpp
 Event::EventType type = get_type();
 switch(type) {
@@ -255,7 +268,7 @@ while(win.has_pending_event()) {
 ```
 
 
-#### `get_mouse_position`  
+### `get_mouse_position`  
 ```cpp
 get_mouse_position();
 ```
@@ -270,7 +283,7 @@ if(event.get_type() == Event::LCLICK )
    Point p = event.get_mouse_position();
 ```
 
-#### `get_pressed_key`  
+### `get_pressed_key`  
 ```cpp
 get_pressed_key();
 ```
@@ -300,7 +313,7 @@ Point get_current_mouse_position();
 
 Returns the current position of the mouse.
 
-#### `delay`
+### `delay`
 ```cpp
 void delay(int milliseconds);
 ```
