@@ -39,6 +39,15 @@ Example:
 ```cpp
 Point P(10, 20);
 ```
+## `Rectangle`
+A struct representing a rectangle, mainly used to specify where images must be drawn.
+
+### `Rectangle`
+```cpp
+Rectangle(int x, int y, int w, int h);
+```
+constructs a rectangle with (x,y) as its top-left corner, w as its width, and h as its height.
+
 
 ## `RGB`
 A struct to store colors in Red-Green-Blue format
