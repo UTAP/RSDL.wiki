@@ -110,6 +110,7 @@ This will draw "my_image.bmp", on the top-left of the window in a rectangle of 2
 void show_text(string input, Point src, RGB color = WHITE, string fontAddress = "FreeSans.ttf", int size = 24);
 ```
 Shows the _input_ string starting from `src` with the specified color, font and size.
+`show_text` default font is `FreeSans.ttf` and it can be downloaded from [here](https://www.fontspace.com/gnu-freefont/freesans). Any font used for this function should be in the same directory as program used this function.
 
 Example:
 ```cpp
