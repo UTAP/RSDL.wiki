@@ -277,7 +277,7 @@ It can be one the following types:
 * `LRELEASE`: Returned when mouse left button is released.
 * `RRELEASE`: Returned when mouse right button is released.
 * `MMOTION`: Returned when the mouse cursor moves.
-* `KEY_PRESS`: Returned when a keyboard key was pressed.
+* `KEY_PRESS`: Returned when a keyboard key was pressed. This event occurs once, should not be used for checking if a key is held down.
 * `KEY_RELEASE`: Returned when a keyboard key was released.
 * `QUIT`: Returned when a quit from program command was issued.
 
