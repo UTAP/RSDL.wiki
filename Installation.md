@@ -71,7 +71,8 @@ g++ [your cpp files] rsdl.cpp -framework SDL2 -framework SDL2_image -framework S
 
 ## Linux users
 
-1. Make sure you have the following _apt-get_ repo:‍ `http://us.archive.ubuntu.com/ubuntu` and your _apt-get_ packages list is up to date.
+1. Make sure you have the following _apt-get_ repo:‍ `http://us.archive.ubuntu.com/ubuntu` (or any other mirror of that) and your _apt-get_ packages list is up to date.
+**Generally you DO NOT need to do this step.**
 
     1. Open your repos list with the following command:
     ```bash
@@ -82,6 +83,9 @@ g++ [your cpp files] rsdl.cpp -framework SDL2 -framework SDL2_image -framework S
     ```bash
     deb http://us.archive.ubuntu.com/ubuntu trusty main universe
     ```
+    
+    Note that any other mirror (e.g. _ir.archive.ubuntu.com_) is sufficient.
+    Also, `trusty` is the code name of your ubuntu version. Use appropriate codename instead.
 
     3. Update your _apt-get_ packages list:
     ```bash
